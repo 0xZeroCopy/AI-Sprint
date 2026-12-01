@@ -35,6 +35,9 @@ export function createMatchService({
       if (!jobDescription || !String(jobDescription).trim()) {
         throw new ValidationError('jobDescription is required.');
       }
+      if (String(jobDescription).length > 20000) {
+        throw new ValidationError('jobDescription must be 20,000 characters or fewer.');
+      }
 
       let resume;
       if (resumeId) {
@@ -49,7 +52,7 @@ export function createMatchService({
       }
 
       const analyzedJd = analyzeJobDescription(jobDescription, jobTitle);
-      const jdHash = sha256Normalized(jobDescription);
+      const jdHash = sha256Normalized(`${jobTitle || ''}\n${jobDescription}`);
       const targetMode =
         !forceDeterministic && llmAdapter?.isConfigured ? 'hybrid' : 'deterministic';
 

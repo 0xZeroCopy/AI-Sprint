@@ -21,6 +21,9 @@ export function createResumeService({ resumeRepo }) {
       if (!extractedText || !String(extractedText).trim()) {
         throw new ValidationError('Provide either a resume file (PDF, DOCX, TXT) or resumeText.');
       }
+      if (String(extractedText).length > 20000) {
+        throw new ValidationError('resumeText must be 20,000 characters or fewer.');
+      }
 
       const parsed = parseResumeText(extractedText);
       const contentHash = sha256Normalized(parsed.normalizedText);

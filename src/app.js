@@ -25,6 +25,7 @@ const PUBLIC_DIR = path.resolve(__dirname, '..', 'public');
  */
 export function createApp({ config, repositories, logger, llmAdapter: customLlmAdapter }) {
   const app = express();
+  app.set('trust proxy', Number(process.env.TRUST_PROXY) || 0);
 
   app.use(
     helmet({
@@ -45,6 +46,15 @@ export function createApp({ config, repositories, logger, llmAdapter: customLlmA
   app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
   if (config.nodeEnv !== 'test') {
+    app.use(
+      ['/api/v1/auth/login', '/api/v1/auth/register'],
+      rateLimit({
+        windowMs: 15 * 60 * 1000,
+        limit: 10,
+        standardHeaders: 'draft-7',
+        legacyHeaders: false,
+      })
+    );
     app.use(
       '/api/',
       rateLimit({

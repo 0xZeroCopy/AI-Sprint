@@ -23,6 +23,7 @@ async function bootstrap() {
 
   const shutdown = async (signal) => {
     logger.info({ signal }, 'Graceful shutdown initiated');
+    setTimeout(() => process.exit(1), 10000).unref();
     server.close(async () => {
       await repositories.close();
       process.exit(0);

@@ -9,6 +9,7 @@ const llmResponseSchema = z.object({
         evidence: z.string().max(300),
       })
     )
+    .max(20)
     .default([]),
   tailoredAdvice: z
     .array(
@@ -17,6 +18,7 @@ const llmResponseSchema = z.object({
         suggestion: z.string().max(400),
       })
     )
+    .max(20)
     .default([]),
 });
 

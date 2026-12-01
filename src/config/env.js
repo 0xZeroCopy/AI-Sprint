@@ -7,7 +7,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
-  JWT_SECRET: z.string().min(16).optional(),
+  JWT_SECRET: z.string().min(32).optional(),
   JWT_EXPIRES_IN: z.string().default('7d'),
   STORAGE_DRIVER: z.enum(['memory', 'mongo']).default('memory'),
   MONGO_URI: z.string().default('mongodb://127.0.0.1:27017/resume_matcher'),
@@ -32,6 +32,9 @@ export function loadConfig(overrides = {}) {
   const data = parsed.data;
   if (data.NODE_ENV === 'production' && !data.JWT_SECRET) {
     throw new Error('JWT_SECRET must be set in production mode.');
+  }
+  if (data.NODE_ENV === 'production' && data.JWT_SECRET.startsWith('replace-with')) {
+    throw new Error('A real JWT_SECRET must be set in production mode.');
   }
 
   return {
