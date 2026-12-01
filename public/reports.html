@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Reports — ResuFit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="/index.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface">ResuFit</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Resume-to-Job Match Workspace</span>
+            </div>
+          </a>
+
+          <nav aria-label="Primary" class="flex items-center gap-gutter-xs">
+            <a href="/index.html" class="px-gutter-sm py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              Match Workspace
+            </a>
+            <a href="/summary.html" class="px-gutter-sm py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              Resume Summary
+            </a>
+            <a href="/reports.html" aria-current="page" class="px-gutter-sm py-1.5 rounded-sm font-label text-label-lg bg-light-surface-container-low text-light-primary">
+              Saved Reports
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span role="status" class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">cached</span>
+            <span id="reports-count-pill" class="font-mono text-mono-sm">0 saved</span>
+          </span>
+
+          <button id="sign-out-btn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+            <span>Sign out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Saved Match Reports</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Hash-cached resume and job description pairs for instant retrieval.
+          </p>
+        </div>
+
+        <a href="/index.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg">New Match</span>
+        </a>
+      </div>
+
+      <section id="reports-list" aria-label="Cached match reports" class="flex flex-col gap-gutter-md">
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface-variant">
+          Loading saved reports...
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/reports.js"></script>
+</body>
+</html>

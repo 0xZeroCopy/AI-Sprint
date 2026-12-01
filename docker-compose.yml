@@ -1,0 +1,12 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: resufit-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - resufit_mongo_data:/data/db
+
+volumes:
+  resufit_mongo_data:

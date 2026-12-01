@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Summary — ResuFit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="/index.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface">ResuFit</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Resume-to-Job Match Workspace</span>
+            </div>
+          </a>
+
+          <nav aria-label="Primary" class="flex items-center gap-gutter-xs">
+            <a href="/index.html" class="px-gutter-sm py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              Match Workspace
+            </a>
+            <a href="/summary.html" aria-current="page" class="px-gutter-sm py-1.5 rounded-sm font-label text-label-lg bg-light-surface-container-low text-light-primary">
+              Resume Summary
+            </a>
+            <a href="/reports.html" class="px-gutter-sm py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              Saved Reports
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <select id="resume-selector" aria-label="Select parsed resume" class="hidden px-gutter-sm py-1.5 bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></select>
+
+          <button id="sign-out-btn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+            <span>Sign out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Resume Summary</h1>
+            <span id="summary-mode-badge" role="status" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-success-container text-on-success-container">
+              <span id="summary-badge-text" class="font-label text-label-sm">Loading...</span>
+            </span>
+          </div>
+          <p id="summary-file-meta" class="font-body text-body-md text-light-on-surface-variant">
+            Inspect parsed sections, normalized skills, and estimated experience.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="copy-summary-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+            <span id="copy-summary-label" class="font-label text-label-lg">Copy Summary</span>
+          </button>
+
+          <a href="/index.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-lg">Compare Against JD</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <article id="summary-empty" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex-col items-center text-center gap-gutter-md">
+        <span class="material-symbols-outlined text-[36px] text-light-primary" aria-hidden="true">description</span>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          No parsed resumes found yet. Upload or analyze a resume in the Match Workspace first.
+        </p>
+        <a href="/index.html" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Go to Match Workspace</a>
+      </article>
+
+      <!-- Two-Column Summary Layout -->
+      <div id="summary-grid" class="hidden grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left (7/12) -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface">Executive Summary</h2>
+              <span id="summary-exp-pill" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+            </header>
+
+            <p id="executive-summary-text" class="font-body text-body-md text-light-on-surface leading-relaxed"></p>
+
+            <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Estimated Experience</span>
+                <span id="stat-experience" class="font-title text-title-md text-light-on-surface tabular-nums">--</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Skills Extracted</span>
+                <span id="stat-skill-count" class="font-title text-title-md text-light-on-surface tabular-nums">--</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Word Count</span>
+                <span id="stat-word-count" class="font-title text-title-md text-light-primary tabular-nums">--</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface">Extracted Key Takeaways</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant">From Experience &amp; Projects</span>
+            </header>
+            <ul id="summary-bullets" class="flex flex-col gap-gutter-sm"></ul>
+          </article>
+        </section>
+
+        <!-- Right (5/12) -->
+        <section class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface">Parsed Sections</h2>
+              <span id="sections-count-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+            </header>
+            <div id="parsed-sections-list" class="flex flex-col gap-gutter-sm"></div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface">Normalized Skills</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Evidence-tagged</span>
+            </header>
+            <div id="normalized-skills-list" class="flex flex-wrap gap-gutter-sm"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/summary.js"></script>
+</body>
+</html>

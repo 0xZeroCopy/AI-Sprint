@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — ResuFit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+  <main class="min-h-screen flex flex-col items-center justify-center px-page-margin py-gutter-xl">
+    <div class="w-full max-w-[440px] flex flex-col gap-gutter-lg">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center gap-gutter-sm text-center">
+        <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">fact_check</span>
+        </div>
+        <h1 id="auth-heading" class="font-headline text-headline-lg text-light-on-surface">Sign in to ResuFit</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          Save your parsed resumes, summaries, and job match reports across sessions.
+        </p>
+      </div>
+
+      <!-- Auth Card -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <!-- Mode Tabs -->
+        <div class="grid grid-cols-2 p-1 rounded-md bg-light-surface-container-low">
+          <button id="tab-login" type="button" class="py-1.5 rounded-sm font-label text-label-lg bg-light-surface-container-lowest text-light-primary shadow-sm transition-colors duration-state-change">
+            Sign In
+          </button>
+          <button id="tab-register" type="button" class="py-1.5 rounded-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            Create Account
+          </button>
+        </div>
+
+        <!-- Auth Error Banner -->
+        <div id="auth-error-banner" role="alert" class="hidden flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-error-container text-light-on-error-container">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] mt-0.5 shrink-0" aria-hidden="true">error</span>
+            <span id="auth-error-msg" class="font-body text-body-sm"></span>
+          </div>
+        </div>
+
+        <form id="auth-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Name Field (Register only) -->
+          <label id="name-field-wrap" class="hidden flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Full name</span>
+            <input id="auth-name" type="text" placeholder="Maya Lin" autocomplete="name" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <!-- Email Field -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Email address</span>
+            <input id="auth-email" type="email" placeholder="you@domain.com" autocomplete="email" required class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <!-- Password Field -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="auth-password" class="font-label text-label-lg text-light-on-surface">Password</label>
+            <div class="relative flex items-center">
+              <input id="auth-password" type="password" placeholder="Minimum 8 characters" autocomplete="current-password" required class="w-full pl-gutter-md pr-10 py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-password-btn" type="button" aria-label="Show password" class="absolute right-2 p-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span id="password-eye-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="auth-submit-btn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span id="auth-submit-label" class="font-label text-label-lg">Sign In</span>
+          </button>
+        </form>
+      </article>
+
+      <p id="backend-status-note" class="text-center font-body text-body-sm text-light-on-surface-variant">
+        Checking API &amp; storage status...
+      </p>
+    </div>
+  </main>
+
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>
